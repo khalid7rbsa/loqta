@@ -181,6 +181,19 @@ Requirements: Rust + MSVC Build Tools + WebView2 (included with modern Windows 1
 
 ---
 
+---
+
+## التنزيلات · Downloads
+
+| الملف · File | الوصف · Description | الحجم · Size | الرابط · Link |
+|---|---|---|---|
+| `Loqta_0.5.0_x64-setup.exe` | مثبّت ويندوز 10/11 (64-bit) · Windows installer | 1.82 MB | [تنزيل · Download](https://github.com/khalid7rbsa/loqta/releases/latest/download/Loqta_0.5.0_x64-setup.exe) |
+| الكود المصدري · Source code | المشروع كاملًا · Full project | — | [GitHub](https://github.com/khalid7rbsa/loqta) |
+| ملاحظات الإصدار · Release notes | الميزات والتغييرات · Features and changes | — | [v0.5.0](https://github.com/khalid7rbsa/loqta/releases/tag/v0.5.0) |
+| فحص الأمان · Security scan | افحص الملف قبل التشغيل · Scan the file before running | — | [VirusTotal](https://www.virustotal.com) |
+
+> **المتطلبات · Requirements:** ويندوز 10/11 (64-bit) · WebView2 · ~5 MB فقط من المساحة.
+
 <div align="center">
 
 **MIT © [khalid7rbsa](mailto:khalid7rb04@gmail.com)**
