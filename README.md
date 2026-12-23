@@ -19,7 +19,7 @@
 
 # العربية
 
-**لقطة** حافظة لا نهائية لويندوز: كل ما تنسخه يُحفظ محليًا ويصبح قابلًا للبحث، وتستدعيه باختصار واحد.
+**لقطة** حافظة لا نهائية **لويندوز 10 و11**: تحفظ كل نص تنسخه (وكذلك الروابط والأكواد والصور) محليًا، وتجعله قابلًا للبحث، وتستدعيه باختصار واحد.
 
 ## الميزات
 
@@ -76,6 +76,13 @@
 
 لا شيء يخرج من جهازك إلا إذا فعّلت المزامنة مع مجلد Google Drive الذي تختاره.
 
+## الأمان
+
+- **مفتوح المصدر بالكامل** — يمكنك مراجعة كل سطر قبل تشغيله.
+- **لا يجمع بياناتك ولا يرسلها إلى أي خادم**، ويعمل دون اتصال بالإنترنت.
+- كل شيء محلي في SQLite، ويمكنك حذفه في أي وقت بزر واحد.
+- المثبّت غير موقّع رقميًا بعد، لذا إن ظهر تحذير SmartScreen فيمكنك **فحص الملف بنفسك** على [VirusTotal](https://www.virustotal.com) قبل تشغيله — موقع فحص مجمع لأكثر من 70 محرك مكافحة فيروسات.
+
 ## البناء من المصدر
 
 ```powershell
@@ -91,7 +98,7 @@ npx @tauri-apps/cli build           # إنشاء المثبّت
 
 # English
 
-**Loqta** is an endless clipboard for Windows: everything you copy is saved locally, made searchable, and one shortcut away.
+**Loqta** is an endless clipboard for **Windows 10/11**: it saves every text you copy (plus links, code and images) locally, makes it searchable, and keeps it one shortcut away.
 
 ## Features
 
@@ -147,6 +154,13 @@ npx @tauri-apps/cli build           # إنشاء المثبّت
 ```
 
 Nothing leaves your device unless you enable sync with a Google Drive folder you choose.
+
+## Security
+
+- **Fully open source** — you can review every line before running it.
+- **It collects nothing and sends nothing to any server**, and works fully offline.
+- Everything is local in SQLite and can be deleted at any time with one button.
+- The installer is not code-signed yet, so if SmartScreen warns you, you can **scan the file yourself** on [VirusTotal](https://www.virustotal.com) before running it — a multi-engine scan with 70+ antivirus engines.
 
 ## Build from source
 
