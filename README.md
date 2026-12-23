@@ -4,7 +4,7 @@
 
 # لقطة · Loqta
 
-**تطبيق ويندوز يحفظ كل نص تنسخه** · The Windows app that saves every text you copy.
+**تطبيق ويندوز يحفظ كل نص تنسخه** · The Windows app that saves every text you copy · 🦀 Built with Rust.
 
 [العربية](#العربية) · [English](#english)
 
