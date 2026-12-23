@@ -74,3 +74,7 @@ loqta/
 ---
 
 المطوّر: **khalid7rbsa**
+
+## الترخيص
+
+MIT © khalid7rbsa
