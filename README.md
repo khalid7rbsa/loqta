@@ -4,7 +4,7 @@
 
 # لقطة · Loqta
 
-**حافظتك بلا نهاية** · Every clip you copy, saved, searchable and one shortcut away.
+**تطبيق ويندوز يحفظ كل نص تنسخه** · The Windows app that saves every text you copy.
 
 [العربية](#العربية) · [English](#english)
 
@@ -19,7 +19,9 @@
 
 # العربية
 
-**لقطة** حافظة لا نهائية **لويندوز 10 و11**: تحفظ كل نص تنسخه (وكذلك الروابط والأكواد والصور) محليًا، وتجعله قابلًا للبحث، وتستدعيه باختصار واحد.
+**لقطة** حافظة النصوص التي تمنيتها دائمًا على **ويندوز 10 و11**: تعمل مثل **حافظة سامسونج للنصوص** في هواتف جالاكسي، لكن على حاسوبك.
+
+كل نص تنسخه — بـ `Ctrl+C` أو «نسخ» من كلك يمين — يُحفظ تلقائيًا في حافظتك ويبقى فيها: تبحث فيه، تثبّت المهم، تحذف ما لا تريده، وتلصقه باختصار واحد. لا يضيع شيء، ولا يخرج شيء من جهازك.
 
 ## الميزات
 
@@ -98,7 +100,9 @@ npx @tauri-apps/cli build           # إنشاء المثبّت
 
 # English
 
-**Loqta** is an endless clipboard for **Windows 10/11**: it saves every text you copy (plus links, code and images) locally, makes it searchable, and keeps it one shortcut away.
+**Loqta** is the text clipboard you always wished Windows had (**Windows 10/11**): it works like **Samsung's clipboard** on Galaxy phones, but on your PC.
+
+Every text you copy — with `Ctrl+C` or right-click → Copy — is saved automatically: search it, pin what matters, delete what you don't, and paste it with one shortcut. Nothing gets lost, and nothing leaves your device.
 
 ## Features
 
