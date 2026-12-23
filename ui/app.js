@@ -1194,6 +1194,13 @@ $("#google-connect").addEventListener("click", async () => {
   }
 });
 
+/* ───────── الاسم ← إرسال بريد ───────── */
+$("#credit").addEventListener("click", () => {
+  invoke("open_url", {
+    url: "https://mail.google.com/mail/?view=cm&fs=1&to=khalid7rb04@gmail.com",
+  }).catch(console.error);
+});
+
 /* ───────── تنقل ───────── */
 function columns() {
   const tpl = getComputedStyle(grid).gridTemplateColumns;

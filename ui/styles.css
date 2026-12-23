@@ -827,6 +827,16 @@ input[type="range"]::-webkit-slider-thumb {
 .settings-foot .credit {
   color: var(--violet);
   font-weight: 600;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.settings-foot .credit:hover {
+  text-decoration: underline;
 }
 
 @keyframes fade {
