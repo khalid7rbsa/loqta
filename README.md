@@ -28,6 +28,7 @@
 | | |
 |---|---|
 | 🔒 **خصوصية كاملة** | كل شيء محلي في SQLite — لا سحابة، لا حساب، لا تتبّع |
+| ⚡ **خفيف وسريع** | مكتوب بلغة **Rust** وإطار Tauri: المثبّت أقل من 2MB، ذاكرة قليلة، واستهلاك معالج شبه معدوم في الخلفية |
 | 📝 **نصوص وروابط وأكواد** | تصنيف تلقائي لكل ما تنسخه |
 | 🖼️ **صور** | يلتقط الصور ويعرضها مصغّرة، ويفتحها بالحجم الكامل ويعيد نسخها |
 | ⚡ **اختصاران** | `Ctrl+Shift+V` لفتح السجل · `Ctrl+Shift+B` للصق الفوري |
@@ -109,6 +110,7 @@ Every text you copy — with `Ctrl+C` or right-click → Copy — is saved autom
 | | |
 |---|---|
 | 🔒 **Fully private** | Everything stays local in SQLite — no cloud, no account, no tracking |
+| ⚡ **Lightweight & fast** | Written in **Rust** with Tauri: under 2 MB installer, low memory, near-zero CPU in the background |
 | 📝 **Text, links & code** | Automatic classification of everything you copy |
 | 🖼️ **Images** | Captures images, shows thumbnails, opens them full-size and copies them back |
 | ⚡ **Two shortcuts** | `Ctrl+Shift+V` opens the history · `Ctrl+Shift+B` pastes instantly |
