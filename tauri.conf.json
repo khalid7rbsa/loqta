@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Loqta",
+  "version": "0.5.0",
+  "identifier": "com.loqta.app",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "لقطة",
+        "width": 800,
+        "height": 580,
+        "minWidth": 520,
+        "minHeight": 380,
+        "center": true,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "visible": false,
+        "shadow": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src *"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "publisher": "khalid7rbsa",
+    "copyright": "© 2026 khalid7rbsa",
+    "shortDescription": "حافظة بلا نهاية",
+    "longDescription": "لقطة: كل ما تنسخه محفوظ وقابل للبحث محليًا، ويعمل في الخلفية مع تشغيل ويندوز.",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

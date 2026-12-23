@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>لقطة</title>
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="glow glow-violet"></div>
+    <div class="glow glow-cyan"></div>
+
+    <main class="panel">
+      <div class="titlebar" data-tauri-drag-region>
+        <div class="titlebar-mark" data-tauri-drag-region>
+          <span class="titlebar-dot"></span>
+        </div>
+        <div class="win-controls">
+          <button class="win-btn" id="win-min" title="تصغير">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M5 12h14"></path>
+            </svg>
+          </button>
+          <button class="win-btn close" id="win-close" title="إغلاق">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <header class="top" data-tauri-drag-region>
+        <div class="brand" data-tauri-drag-region>
+          <img class="logo" src="assets/icon.png" alt="Loqta" data-tauri-drag-region />
+          <div class="brand-text" data-tauri-drag-region>
+            <h1 data-tauri-drag-region data-i18n="title">لقطة</h1>
+            <span data-tauri-drag-region data-i18n="tagline">حافظتك بلا نهاية</span>
+          </div>
+          <button class="icon-btn" id="settings-btn" aria-label="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.36a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="search-row">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="search" type="text" dir="auto" autocomplete="off" spellcheck="false" />
+          <select id="range" class="range-select">
+            <option value="all" data-i18n="ranges.all">كل الوقت</option>
+            <option value="today" data-i18n="ranges.today">اليوم</option>
+            <option value="week" data-i18n="ranges.week">7 أيام</option>
+            <option value="month" data-i18n="ranges.month">30 يومًا</option>
+          </select>
+          <kbd>Esc</kbd>
+        </div>
+
+        <nav class="chips" id="chips">
+          <button class="chip" data-filter="all">
+            <span data-i18n="filters.all">الكل</span>
+            <span class="chip-count" data-count="all">0</span>
+          </button>
+          <button class="chip active" data-filter="text">
+            <span data-i18n="filters.text">نصوص</span>
+            <span class="chip-count" data-count="text">0</span>
+          </button>
+          <button class="chip" data-filter="link">
+            <span data-i18n="filters.link">روابط</span>
+            <span class="chip-count" data-count="link">0</span>
+          </button>
+          <button class="chip" data-filter="code">
+            <span data-i18n="filters.code">أكواد</span>
+            <span class="chip-count" data-count="code">0</span>
+          </button>
+          <button class="chip" data-filter="image">
+            <span data-i18n="filters.image">صور</span>
+            <span class="chip-count" data-count="image">0</span>
+          </button>
+          <button class="chip" data-filter="pinned">
+            <span data-i18n="filters.pinned">مثبتة ★</span>
+            <span class="chip-count" data-count="pinned">0</span>
+          </button>
+        </nav>
+      </header>
+
+      <section class="grid" id="grid"></section>
+
+      <div class="empty" id="empty">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="3" width="10" height="4" rx="1.5"></rect>
+            <path d="M17 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"></path>
+            <path d="M8 12h8M8 16h5"></path>
+          </svg>
+        </div>
+        <h2 id="empty-title">لا شيء هنا بعد</h2>
+        <p id="empty-text">انسخ أي نص وسيظهر هنا فورًا</p>
+      </div>
+
+      <footer class="bottom">
+        <div class="hints">
+          <span><kbd>↑ ↓</kbd> <span data-i18n="hints.nav">تنقل</span></span>
+          <span><kbd>Enter</kbd> <span data-i18n="hints.paste">لصق</span></span>
+          <span><kbd>Ctrl+P</kbd> <span data-i18n="hints.pin">تثبيت</span></span>
+          <span><kbd>Del</kbd> <span data-i18n="hints.del">حذف</span></span>
+          <span><kbd>Space</kbd> <span data-i18n="hints.view">عرض</span></span>
+        </div>
+        <div class="status" id="status">جاهزة</div>
+      </footer>
+
+      <div class="lock hidden" id="lock">
+        <div class="lock-card">
+          <div class="lock-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="10" width="16" height="11" rx="2.5"></rect>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            </svg>
+          </div>
+          <h2 data-i18n="lockedTitle">السجل مقفل</h2>
+          <p data-i18n="lockedText">أدخل كلمة المرور للوصول إلى نسخك</p>
+          <input id="lock-input" type="password" class="text-input" data-i18n-placeholder="passwordPlaceholder" placeholder="كلمة المرور" />
+          <button class="primary-btn" id="unlock-btn" data-i18n="unlock">فتح</button>
+          <div class="lock-error hidden" id="lock-error" data-i18n="wrongPassword">كلمة المرور غير صحيحة</div>
+        </div>
+      </div>
+
+      <div class="settings hidden" id="settings">
+        <div class="settings-card">
+          <div class="settings-head">
+            <h2 data-i18n="settings">الإعدادات</h2>
+            <button class="icon-btn" id="settings-close" aria-label="close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="settings-body">
+            <div class="settings-tabs segmented" id="settings-tabs">
+              <button data-tab="general" class="active" data-i18n="tabGeneral">عام</button>
+              <button data-tab="sync" data-i18n="tabSync">Drive والنسخ</button>
+              <button data-tab="security" data-i18n="tabSecurity">الأمان</button>
+            </div>
+
+            <section class="setting-group" data-group="general">
+              <div class="setting-label" data-i18n="language">اللغة</div>
+              <div class="lang-options">
+                <button class="lang-btn" data-lang="ar">
+                  <span class="lang-flag">ع</span>
+                  <span class="lang-name">العربية</span>
+                  <span class="check">✓</span>
+                </button>
+                <button class="lang-btn" data-lang="en">
+                  <span class="lang-flag">A</span>
+                  <span class="lang-name">English</span>
+                  <span class="check">✓</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="setting-group" data-group="general">
+              <div class="setting-label" data-i18n="retention">عدد العناصر المحفوظة</div>
+              <div class="segmented" id="retention">
+                <button data-value="200">200</button>
+                <button data-value="1000">1K</button>
+                <button data-value="2000">2K</button>
+                <button data-value="5000">5K</button>
+              </div>
+            </section>
+
+            <section class="setting-group" data-group="general">
+              <div class="setting-label" data-i18n="appearance">المظهر</div>
+              <div class="segmented theme-options" id="theme">
+                <button data-theme-value="dark">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                  <span data-i18n="themeDark">داكن</span>
+                </button>
+                <button data-theme-value="light">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                  <span data-i18n="themeLight">فاتح</span>
+                </button>
+                <button data-theme-value="sunset">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M2 18h20M12 2v4M4.2 10.2l2.8 2.8M19.8 10.2 17 13M3 22h18"/></svg>
+                  <span data-i18n="themeSunset">غروب</span>
+                </button>
+                <button data-theme-value="system">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                  <span data-i18n="themeAuto">تلقائي</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="setting-group" data-group="general">
+              <div class="setting-label">
+                <span data-i18n="opacity">شفافية الواجهة</span>
+                <span class="setting-value" id="opacity-value">96%</span>
+              </div>
+              <input type="range" id="opacity" min="10" max="100" step="1" value="96" />
+            </section>
+
+            <section class="setting-group" data-group="general">
+              <div class="setting-label" data-i18n="behavior">السلوك</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="row-text">
+                    <div class="row-title" data-i18n="clickCopy">النسخ عند النقر</div>
+                    <div class="row-sub" data-i18n="clickCopySub">نسخ البطاقة فور الضغط عليها</div>
+                  </div>
+                  <button class="switch" id="sw-click-copy" role="switch"></button>
+                </div>
+                <div class="setting-row">
+                  <div class="row-text">
+                    <div class="row-title" data-i18n="ignoreSecrets">تجاهل كلمات السر</div>
+                    <div class="row-sub" data-i18n="ignoreSecretsSub">لا تحفظ النصوص التي تشبه كلمات السر</div>
+                  </div>
+                  <button class="switch" id="sw-ignore-secrets" role="switch"></button>
+                </div>
+                <div class="setting-row">
+                  <div class="row-text">
+                    <div class="row-title" data-i18n="pasteOnEnter">اللصق المباشر</div>
+                    <div class="row-sub" data-i18n="pasteOnEnterSub">عند Enter يُلصق النص في البرنامج السابق</div>
+                  </div>
+                  <button class="switch" id="sw-paste" role="switch"></button>
+                </div>
+                <div class="setting-row">
+                  <div class="row-text">
+                    <div class="row-title"><kbd id="quick-paste-kbd">Ctrl+Shift+B</kbd> <span data-i18n="quickPaste">لصق فوري</span></div>
+                    <div class="row-sub" id="quick-paste-hint" data-i18n="quickPasteSub">يلصق آخر عنصر مباشرة في المكان الذي تكتب فيه دون فتح النافذة</div>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="row-text">
+                    <div class="row-title" data-i18n="autostart">التشغيل مع ويندوز</div>
+                    <div class="row-sub" data-i18n="autostartSub">يعمل التطبيق تلقائيًا عند تشغيل الجهاز</div>
+                  </div>
+                  <button class="switch" id="sw-autostart" role="switch"></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="setting-group" data-group="sync">
+              <div class="setting-label" data-i18n="driveAccount">حساب Google Drive</div>
+              <button class="google-btn" id="google-connect">
+                <svg class="google-g" viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+                  <path fill="#FF3D00" d="m6.3 14.7 5.9 4.3C14 15.1 18.6 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+                  <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.4-11.3-8l-5.9 4.5C10.2 39.6 16.5 44 24 44z"/>
+                  <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+                </svg>
+                <span data-i18n="connectDrive">الاتصال بـ Google Drive</span>
+              </button>
+              <div class="drive-hint" data-i18n="driveHint">سجّل الدخول إلى Google Drive لسطح المكتب، ثم اضغط الأيقونة — سيُرسل التطبيق نسخك إلى مجلد Drive تلقائيًا.</div>
+              <div class="drive-state" id="drive-state"></div>
+            </section>
+
+            <section class="setting-group" data-group="sync">
+              <button class="danger-btn" id="clear-btn" data-i18n="clearHistory">مسح كل السجل</button>
+            </section>
+
+            <section class="setting-group" data-group="general">
+              <div class="setting-label" data-i18n="shortcut">الاختصار</div>
+              <div class="hotkey-list">
+                <button class="hotkey-btn" id="hotkey-btn">
+                  <kbd id="hotkey-value">Ctrl+Shift+V</kbd>
+                  <span data-i18n="hotkeyHint">اضغط لتغيير الاختصار</span>
+                </button>
+                <button class="hotkey-btn" id="quick-hotkey-btn">
+                  <kbd id="quick-hotkey-value">Ctrl+Shift+B</kbd>
+                  <span data-i18n="quickHotkeyHint">لصق فوري لآخر عنصر</span>
+                </button>
+              </div>
+              <div class="hint-line" data-i18n="shortcutHint">Ctrl+Shift+V يفتح السجل للاختيار · Ctrl+Shift+B يلصق آخر عنصر فورًا في مكان الكتابة.</div>
+            </section>
+
+            <section class="setting-group" data-group="security">
+              <div class="setting-label" data-i18n="security">الأمان</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="row-text">
+                    <div class="row-title" data-i18n="password">كلمة مرور السجل</div>
+                    <div class="row-sub" id="password-state" data-i18n="passwordOff">غير مفعّلة</div>
+                  </div>
+                  <button class="mini-btn" id="password-btn" data-i18n="enable">تفعيل</button>
+                </div>
+                <div class="password-editor hidden" id="password-editor">
+                  <input id="password-input" type="password" class="text-input" />
+                  <button class="mini-btn" id="password-save" data-i18n="save">حفظ</button>
+                </div>
+                <div class="setting-row">
+                  <div class="row-text">
+                    <div class="row-title" data-i18n="lockNow">قفل الآن</div>
+                    <div class="row-sub" data-i18n="lockNowSub">إخفاء السجل حتى تُدخل كلمة المرور</div>
+                  </div>
+                  <button class="mini-btn" id="lock-btn" data-i18n="lock">قفل</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="setting-group" data-group="sync">
+              <div class="setting-label" data-i18n="backup">نسخة احتياطية</div>
+              <div class="backup-row">
+                <button class="mini-btn" id="export-btn" data-i18n="export">تصدير</button>
+                <input id="import-path" class="text-input" dir="ltr" placeholder="C:\...\loqta-backup.json" />
+                <button class="mini-btn" id="import-btn" data-i18n="import">استيراد</button>
+              </div>
+            </section>
+
+            <section class="setting-group" data-group="sync">
+              <div class="setting-label" data-i18n="sync">المزامنة عبر Google Drive</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="row-text">
+                    <div class="row-title" data-i18n="syncAuto">مزامنة تلقائية</div>
+                    <div class="row-sub" data-i18n="syncAutoSub">دمج السجل مع ملف داخل مجلد Drive عند التشغيل</div>
+                  </div>
+                  <button class="switch" id="sw-sync" role="switch"></button>
+                </div>
+                <div class="sync-row">
+                  <input id="sync-folder" class="text-input" dir="ltr" placeholder="C:\Users\me\Google Drive\My Drive" />
+                  <button class="mini-btn" id="sync-save" data-i18n="save">حفظ</button>
+                </div>
+                <div class="sync-row">
+                  <button class="mini-btn" id="sync-now" data-i18n="syncNow">مزامنة الآن</button>
+                  <span class="sync-status" id="sync-status"></span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="settings-foot">
+            <span id="settings-stats">0</span>
+            <button class="credit" id="credit" title="khalid7rb04@gmail.com" data-i18n="credit">صنع بواسطة khalid7rbsa</button>
+          </div>
+        </div>
+      </div>
+      <div class="viewer hidden" id="viewer">
+        <div class="viewer-card">
+          <div class="viewer-head">
+            <span class="type-chip" id="viewer-chip"></span>
+            <div class="viewer-meta">
+              <span class="type-name" id="viewer-type"></span>
+              <span class="viewer-time" id="viewer-time"></span>
+            </div>
+            <div class="viewer-actions">
+              <button class="icon-btn" id="viewer-copy" title="copy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+              <button class="icon-btn" id="viewer-close" title="close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <pre class="viewer-body" id="viewer-body"></pre>
+          <img class="viewer-img hidden" id="viewer-img" alt="" />
+          <div class="transforms" id="transforms">
+            <button data-transform="json">JSON</button>
+            <button data-transform="base64">Base64</button>
+            <button data-transform="url">URL</button>
+            <button data-transform="upper">ABC</button>
+            <button data-transform="lower">abc</button>
+          </div>
+          <div class="viewer-foot">
+            <span id="viewer-len"></span>
+            <button class="primary-btn" id="viewer-copy-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-i18n="viewerCopy">نسخ النص</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="toast" id="toast">نُسخت إلى الحافظة ✓</div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
