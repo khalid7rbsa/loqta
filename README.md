@@ -181,6 +181,6 @@ Requirements: Rust + MSVC Build Tools + WebView2 (included with modern Windows 1
 
 <div align="center">
 
-**MIT © khalid7rbsa** · [khalid7rb04@gmail.com](mailto:khalid7rb04@gmail.com)
+**MIT © khalid7rbsa**
 
 </div>
